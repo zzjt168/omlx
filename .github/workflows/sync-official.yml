@@ -1,0 +1,63 @@
+name: Sync Official oMLX to main
+
+on:
+  schedule:
+    # 每天 UTC 02:00 同步（北京时间 10:00）
+    - cron: '0 2 * * *'
+  workflow_dispatch: # 允许手动触发
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout泽众仓库
+        uses: actions/checkout@v4
+        with:
+          repository: zzjt168/omlx
+          token: ${{ secrets.GITHUB_TOKEN }}
+          fetch-depth: 0
+
+      - name: Configure Git
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+
+      - name: Add upstream remote
+        run: |
+          git remote add upstream https://github.com/jundot/omlx.git || true
+
+      - name: Fetch upstream
+        run: |
+          git fetch upstream main
+
+      - name: Check for updates
+        id: check
+        run: |
+          LOCAL=$(git rev-parse origin/main)
+          REMOTE=$(git rev-parse upstream/main)
+          if [ "$LOCAL" != "$REMOTE" ]; then
+            echo "updated=true" >> $GITHUB_OUTPUT
+            echo "Official oMLX has updates. Local: $LOCAL, Remote: $REMOTE"
+          else
+            echo "updated=false" >> $GITHUB_OUTPUT
+            echo "No updates. Already at $LOCAL"
+          fi
+
+      - name: Sync main branch
+        if: steps.check.outputs.updated == 'true'
+        run: |
+          git checkout main
+          git reset --hard upstream/main
+          git push origin main --force
+
+      - name: Create summary
+        run: |
+          echo "## 官方 oMLX 同步报告" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          if [ "${{ steps.check.outputs.updated }}" == "true" ]; then
+            echo "✅ 已同步官方最新代码到 main 分支" >> $GITHUB_STEP_SUMMARY
+          else
+            echo "ℹ️ 无更新，main 分支已是最新" >> $GITHUB_STEP_SUMMARY
+          fi
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "最新提交: $(git rev-parse --short HEAD)" >> $GITHUB_STEP_SUMMARY
