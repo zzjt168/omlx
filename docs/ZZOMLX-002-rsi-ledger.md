@@ -1,7 +1,7 @@
 # oMLX 递归自我改进台账
 ## 项目编号：ZZOMLX-002 V1.0
 ## 创建日期：2026-12-26
-## 当前轮次：第 1 轮
+## 当前轮次：第 2 轮
 
 ---
 
@@ -129,6 +129,9 @@
 | 性能基准报告 | `docs/ZZOMLX-002-performance-benchmark.md` | ✅ 已提交 |
 | 隔离测试方案 | `docs/ZZOMLX-002-isolated-test-env.md` | ✅ 已提交 |
 | ZZGate 边界文档 | `docs/ZZOMLX-002-omlx-zzgate-boundary.md` | ✅ 已提交 |
+| 递归改进台账（第 1 轮） | `docs/ZZOMLX-002-rsi-ledger.md` | ✅ 已提交 |
+| 隔离测试验证报告 | `docs/ZZOMLX-002-isolated-test-verification.md` | ✅ 已提交 |
+| 测试环境建设报告 | `docs/ZZOMLX-002-test-env-report.md` | ✅ 本轮新增 |
 
 ---
 
@@ -162,10 +165,10 @@
 
 | 任务 | 优先级 | 预期成果 |
 |------|--------|----------|
-| 执行隔离测试 | 高 | 验证测试环境可用 |
+| 安装 Python 3.11 | 高 | 解决测试环境问题 |
+| 运行官方测试套件 | 高 | 验证代码质量 |
 | 修复 ZZGate Olla API | 高 | 协同链路打通 |
-| 并发性能测试 | 中 | 建立并发基线 |
-| 建立监控脚本 | 中 | 自动化状态检查 |
+| 创建测试脚本 | 中 | 自动化测试 |
 | 推送 GitHub | 高 | 代码同步 |
 
 ---
